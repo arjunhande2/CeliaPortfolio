@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Celia Yang — Portfolio</title>
+  <meta http-equiv="refresh" content="0; url=index.html#works">
+</head>
+<body>
+  <!-- Keep bookmarks from the old site working. -->
+  <script>
+    const sections = ["#commercial", "#narrative", "#photography", "#connect"];
+    const target = sections.includes(location.hash) ? location.hash : "#works";
+    location.replace("index.html" + target);
+  </script>
+  <a href="index.html#works">Go to works</a>
+</body>
+</html>

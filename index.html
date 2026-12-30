@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090a">
+  <title>Celia Yang — Film &amp; Photography</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="iris.svg?v=cy1">
+  <link rel="preload" href="fonts/MrDafoe.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="folder.css?v=5">
+  <!-- Load the project info before using it. -->
+  <script defer src="portfolio.js?v=5"></script>
+  <script defer src="cuts.js?v=5"></script>
+  <script defer src="site.js?v=5"></script>
+  <script defer src="reel.js?v=5"></script>
+  <script defer src="folder.js?v=5"></script>
+</head>
+<body>
+  <a class="skip" href="#home">Skip to portfolio</a>
+  <header id="bar">
+    <a class="logo" href="#home" aria-label="Back to home"><img alt="" src="media/CY.jpg"></a>
+    <button id="toggle" aria-controls="navigation" aria-expanded="true" aria-label="Collapse menu">
+      <span></span><span></span>
+    </button>
+    <nav id="navigation" aria-label="Portfolio">
+      <a href="#home" aria-current="location">Home</a>
+      <a href="#works">Works</a>
+      <a href="#about">About me</a>
+      <a href="#connect">Connect</a>
+    </nav>
+    <div class="location"><span id="city"></span><time id="clock"></time></div>
+  </header>
+
+  <main>
+    <section id="home" class="screen" aria-label="Home" tabindex="-1">
+      <!-- The video and the photo have separate controls. -->
+      <div class="backdrop" aria-hidden="true">
+        <video id="background" muted playsinline preload="metadata"></video>
+      </div>
+      <div class="stage">
+        <div class="still">
+          <button id="openStill" aria-label="View current project"></button>
+          <div class="corners" aria-hidden="true"></div>
+          <div class="titles">
+            <h1 data-name></h1>
+            <p class="label" data-role></p>
+            <button id="play" class="label"><span class="play-icon" aria-hidden="true"></span>Play showreel</button>
+          </div>
+          <button id="motion" title="Pause background video" aria-label="Pause background video">
+            <span id="timecode" aria-hidden="true">00:00:00</span>
+            <span class="motion-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="controls">
+          <button class="caption" aria-live="polite">
+            <span class="label" id="details"></span>
+            <span id="title"></span>
+          </button>
+          <div class="thumbnails" role="group" aria-label="Featured projects"></div>
+          <div class="steps">
+            <span id="count"></span>
+            <button class="prev" aria-label="Previous still"></button>
+            <button class="next" aria-label="Next still"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive" id="works" tabindex="-1">
+      <div class="index">
+        <h2>Works</h2>
+        <!-- These links still work when motion is turned off. -->
+        <nav class="categories" aria-label="Project categories">
+          <a href="#commercial">Commercial</a>
+          <a href="#narrative">Narrative</a>
+          <a href="#photography">Photography</a>
+        </nav>
+        <div class="machine" aria-hidden="true">
+          <img class="wheel" src="reel.svg" alt="">
+          <!-- The mask reveals more film as the reel turns. -->
+          <svg class="leader" viewBox="0 0 340 425">
+            <defs>
+              <path id="tail" d="M233 119 C246 198 205 249 262 289 S349 381 246 408 Q183 423 134 390"/>
+              <mask id="feed">
+                <use href="#tail" class="feed" fill="none" stroke="white" stroke-width="39"/>
+              </mask>
+            </defs>
+            <g mask="url(#feed)" fill="none">
+              <use href="#tail" stroke="#bcac8e" stroke-width="30"/>
+              <use href="#tail" stroke="#161614" stroke-width="27"/>
+              <use href="#tail" class="holes" stroke="#d2c19e" stroke-width="24" stroke-dasharray="4 6"/>
+              <use href="#tail" stroke="#161614" stroke-width="17"/>
+              <use href="#tail" class="frames" stroke="#564f42" stroke-width="14" stroke-dasharray="17 3"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <!-- Each section gets one part of the same strip. -->
+      <div class="film">
+        <section id="commercial"><h3>Commercial</h3></section>
+        <section id="narrative"><h3>Narrative</h3></section>
+        <section id="photography"><h3>Photography</h3></section>
+        <a class="label end" href="#commercial">Back to start</a>
+      </div>
+    </section>
+
+    <!-- Keep the tabs outside the cover so they work when it's shut. -->
+    <section id="about" aria-label="About me" tabindex="-1">
+      <div class="folder">
+        <nav class="tabs" aria-label="Folder pages">
+          <a href="#about" aria-current="page">About me</a>
+          <a href="#links">Links</a>
+          <a href="#connect">Contact</a>
+        </nav>
+
+        <div class="file">
+          <!-- The front and back rotate together. -->
+          <div class="hinge">
+            <button class="cover card" aria-label="Open folder" aria-expanded="false" aria-controls="papers">
+              <span class="binding" aria-hidden="true"></span>
+              <span class="file-label">
+                <span class="label-head"><span>Film &amp; Photography</span><span data-initials></span></span>
+                <span class="signature" data-name></span>
+                <span class="byline"><span data-role></span><span data-city></span></span>
+              </span>
+              <span class="archive-stamp" aria-hidden="true">Personal file</span>
+              <span class="pull">Open file <b>+</b></span>
+            </button>
+            <div class="inside card" inert>
+              <div class="negatives" aria-hidden="true"></div>
+              <figure>
+                <img id="portrait" alt="" loading="lazy">
+                <figcaption data-name></figcaption>
+              </figure>
+              <span class="fastener" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <!-- A single stack keeps the binding in place as pages change. -->
+          <div class="back card" id="papers" inert>
+            <div class="papers">
+              <div class="sheet">
+                <div class="filehead">
+                  <span data-role></span>
+                  <button id="shut" aria-label="Close folder">Close <span aria-hidden="true">×</span></button>
+                </div>
+                <div id="bio" class="page">
+                  <h2>About me</h2>
+                  <img class="small-photo" alt="" loading="lazy">
+                  <div id="story"></div>
+                  <a href="#connect">Get in touch</a>
+                </div>
+                <div id="links" class="page" hidden>
+                  <h2>Links</h2>
+                  <div id="socials"></div>
+                  <div class="references">
+                    <button id="watchReel">Showreel</button>
+                    <a href="#commercial">Commercial</a>
+                    <a href="#narrative">Narrative</a>
+                    <a href="#photography">Photography</a>
+                  </div>
+                </div>
+                <div id="connect" class="page" hidden>
+                  <h2>Contact</h2>
+                  <p id="note"></p>
+                  <a id="email"></a>
+                </div>
+                <div class="footnote"><span data-city></span><span data-initials></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <noscript>Enable JavaScript to load the gallery and contact details.</noscript>
+</body>
+</html>
